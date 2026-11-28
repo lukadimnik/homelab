@@ -124,6 +124,33 @@ data:
             app: audiobookshelf
             podSelector: app=audiobookshelf
             ping: http://audiobookshelfhp.lukadimnik.com/
+    # Values come from the homepage-cloudflare Secret (see deployment.yaml).
+    # Token needs only the "Account > Cloudflare Tunnel > Read" permission.
+    - Tunnels:
+        - Linkding tunnel:
+            icon: cloudflare.png
+            description: linkdinghp
+            widget:
+              type: cloudflared
+              accountid: "{{HOMEPAGE_VAR_CLOUDFLARE_ACCOUNT_ID}}"
+              tunnelid: "{{HOMEPAGE_VAR_CLOUDFLARE_TUNNEL_LINKDING}}"
+              key: "{{HOMEPAGE_VAR_CLOUDFLARE_API_TOKEN}}"
+        - Audiobookshelf tunnel:
+            icon: cloudflare.png
+            description: audiobookshelfhp
+            widget:
+              type: cloudflared
+              accountid: "{{HOMEPAGE_VAR_CLOUDFLARE_ACCOUNT_ID}}"
+              tunnelid: "{{HOMEPAGE_VAR_CLOUDFLARE_TUNNEL_AUDIOBOOKSHELF}}"
+              key: "{{HOMEPAGE_VAR_CLOUDFLARE_API_TOKEN}}"
+        - Website tunnel:
+            icon: cloudflare.png
+            description: website
+            widget:
+              type: cloudflared
+              accountid: "{{HOMEPAGE_VAR_CLOUDFLARE_ACCOUNT_ID}}"
+              tunnelid: "{{HOMEPAGE_VAR_CLOUDFLARE_TUNNEL_WEBSITE}}"
+              key: "{{HOMEPAGE_VAR_CLOUDFLARE_API_TOKEN}}"
   widgets.yaml: |
     - greeting:
         text_size: xl
