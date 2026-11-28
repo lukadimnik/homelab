@@ -74,8 +74,9 @@ data:
                   query: round(sum(increase(kube_pod_container_status_restarts_total[24h]))) or vector(0)
                   format:
                     type: number
-                - label: Disk used
-                  query: 100 * (1 - sum(node_filesystem_avail_bytes{mountpoint="/", fstype!="rootfs"}) / sum(node_filesystem_size_bytes{mountpoint="/", fstype!="rootfs"}))
+                - label: Fullest disk
+                  # max, not sum: a near-empty node would otherwise mask a full one.
+                  query: 100 * max(1 - node_filesystem_avail_bytes{mountpoint="/", fstype!="rootfs"} / node_filesystem_size_bytes{mountpoint="/", fstype!="rootfs"})
                   format:
                     type: number
                     suffix: "%"
