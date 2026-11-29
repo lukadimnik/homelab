@@ -4,3 +4,4 @@ resources:
   - grafana-tls-secret.yaml
   - grafana-admin-secret.yaml
   - health-vitals-datasource.yaml
+  - health-vitals-db-podmonitor.yaml

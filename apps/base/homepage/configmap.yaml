@@ -82,6 +82,28 @@ data:
                     suffix: "%"
                     options:
                       maximumFractionDigits: 1
+        - Backups:
+            icon: mdi-backup-restore
+            description: health-vitals-db → R2
+            widget:
+              type: prometheusmetric
+              url: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+              refreshInterval: 60000
+              metrics:
+                - label: Last backup
+                  # Reported by the Barman Cloud plugin; CNPG's own
+                  # cnpg_collector_last_available_backup_timestamp is deprecated and stays 0.
+                  query: time() - max(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="health-vitals"})
+                  format:
+                    type: duration
+                - label: Last WAL archived
+                  query: max(cnpg_pg_stat_archiver_seconds_since_last_archival{namespace="health-vitals"})
+                  format:
+                    type: duration
+                - label: Archive failures 24h
+                  query: round(sum(increase(cnpg_pg_stat_archiver_failed_count{namespace="health-vitals"}[24h]))) or vector(0)
+                  format:
+                    type: number
     - Apps:
         - Linkding:
             icon: linkding.png

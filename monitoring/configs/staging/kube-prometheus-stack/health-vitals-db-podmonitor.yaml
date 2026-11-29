@@ -1,0 +1,22 @@
+# Scrape the CNPG metrics exporter on the health-vitals-db instances so
+# backup / WAL archiving status is available in Prometheus (homepage
+# "Backups" card, future alerts). CNPG recommends a hand-written PodMonitor
+# over the deprecated `spec.monitoring.enablePodMonitor`.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: health-vitals-db
+  namespace: monitoring
+  labels:
+    # kube-prometheus-stack only picks up monitors with its release label.
+    release: kube-prometheus-stack
+spec:
+  namespaceSelector:
+    matchNames:
+      - health-vitals
+  selector:
+    matchLabels:
+      cnpg.io/cluster: health-vitals-db
+      cnpg.io/podRole: instance
+  podMetricsEndpoints:
+    - port: metrics
