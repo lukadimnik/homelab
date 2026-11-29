@@ -90,9 +90,9 @@ data:
               refreshInterval: 60000
               metrics:
                 - label: Last backup
-                  # CNPG's own metric is deprecated for plugin-based backups;
-                  # fall back to the Barman Cloud plugin's equivalent.
-                  query: time() - (max(cnpg_collector_last_available_backup_timestamp{namespace="health-vitals"} > 0) or max(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="health-vitals"}))
+                  # Reported by the Barman Cloud plugin; CNPG's own
+                  # cnpg_collector_last_available_backup_timestamp is deprecated and stays 0.
+                  query: time() - max(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="health-vitals"})
                   format:
                     type: duration
                 - label: Last WAL archived
