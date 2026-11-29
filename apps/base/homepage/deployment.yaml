@@ -40,6 +40,10 @@ spec:
           env:
             - name: HOMEPAGE_ALLOWED_HOSTS
               value: home.lukadimnik.com
+          # HOMEPAGE_VAR_CLOUDFLARE_* values for the tunnel widgets.
+          envFrom:
+            - secretRef:
+                name: cloudflare-credentials
           ports:
             - containerPort: 3000
               protocol: TCP

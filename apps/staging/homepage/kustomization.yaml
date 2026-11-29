@@ -4,3 +4,4 @@ namespace: homepage
 resources:
   - ../../base/homepage/
   - ingress.yaml
+  - cloudflare-credentials.yaml
