@@ -43,6 +43,7 @@ spec:
           gethomepage.dev/icon: grafana.png
           gethomepage.dev/description: Metrics & dashboards
           gethomepage.dev/href: http://grafana.lukadimnik.com/
+          gethomepage.dev/ping: http://grafana.lukadimnik.com/
           gethomepage.dev/pod-selector: app.kubernetes.io/name=grafana
         hosts:
           - grafana.lukadimnik.com
