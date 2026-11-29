@@ -124,7 +124,7 @@ data:
             app: audiobookshelf
             podSelector: app=audiobookshelf
             ping: http://audiobookshelfhp.lukadimnik.com/
-    # Values come from the homepage-cloudflare Secret (see deployment.yaml).
+    # Values come from the cloudflare-credentials Secret (see deployment.yaml).
     # Token needs only the "Account > Cloudflare Tunnel > Read" permission.
     - Tunnels:
         - Linkding tunnel:

@@ -44,8 +44,7 @@ spec:
           # homepage still starts when the secret doesn't exist (yet).
           envFrom:
             - secretRef:
-                name: homepage-cloudflare
-                optional: true
+                name: cloudflare-credentials
           ports:
             - containerPort: 3000
               protocol: TCP
