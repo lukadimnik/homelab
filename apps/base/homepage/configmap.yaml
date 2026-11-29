@@ -36,13 +36,14 @@ data:
             icon: mdi-web
             href: https://lukadimnik.com/
             description: Personal website
+            # Pod status + CPU/memory on the card.
+            namespace: website
+            app: website
+            podSelector: app=website
             ping: https://lukadimnik.com/
     - Infrastructure:
-        - Grafana:
-            icon: grafana.png
-            href: http://grafana.lukadimnik.com/
-            description: Metrics & dashboards
-            ping: http://grafana.lukadimnik.com/
+        # Grafana is discovered from its Ingress annotations
+        # (monitoring/controllers/base/kube-prometheus-stack/release.yaml).
         # Prometheus has no ingress; homepage queries it server-side over the
         # in-cluster Service, so neither card needs an href.
         - Prometheus:
@@ -109,11 +110,19 @@ data:
             icon: linkding.png
             href: https://linkdinghp.lukadimnik.com/
             description: Bookmark manager
+            # Pod status + CPU/memory on the card.
+            namespace: linkding
+            app: linkding
+            podSelector: app=linkding
             ping: https://linkdinghp.lukadimnik.com/
         - Audiobookshelf:
             icon: audiobookshelf.png
             href: http://audiobookshelfhp.lukadimnik.com/
             description: Audiobook & podcast server
+            # Pod status + CPU/memory on the card.
+            namespace: audiobookshelf
+            app: audiobookshelf
+            podSelector: app=audiobookshelf
             ping: http://audiobookshelfhp.lukadimnik.com/
   widgets.yaml: |
     - greeting:
