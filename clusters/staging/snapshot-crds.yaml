@@ -1,0 +1,34 @@
+# VolumeSnapshot CRDs from kubernetes-csi/external-snapshotter.
+# k3s doesn't ship them, and VolSync watches VolumeSnapshots at startup even
+# with copyMethod: Direct. Only the CRDs are installed: local-path can't take
+# snapshots, so there's no snapshot-controller.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: external-snapshotter
+  namespace: flux-system
+spec:
+  interval: 24h
+  url: https://github.com/kubernetes-csi/external-snapshotter
+  ref:
+    tag: v8.7.1
+  ignore: |
+    /*
+    !/client/config/crd/
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: snapshot-crds
+  namespace: flux-system
+spec:
+  interval: 1h
+  retryInterval: 1m
+  timeout: 5m
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: external-snapshotter
+  path: ./client/config/crd
+  # Deleting a CRD deletes every object of that kind, so never prune these.
+  prune: false
