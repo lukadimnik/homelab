@@ -6,4 +6,6 @@ resources:
   - cloudflare.yaml
   - tunnel-credentials.yaml
   - linkding-container-env-secret.yaml
+  - replicationsource.yaml
+  - r2-backup-credentials.yaml
   # - ingress.yaml
