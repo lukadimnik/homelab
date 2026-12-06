@@ -1,0 +1,27 @@
+# Daily restic backup of linkding's data PVC to Cloudflare R2.
+# local-path can't snapshot or clone, so the mover mounts the live PVC
+# (copyMethod: Direct). The local-path PV is pinned to one node, so the mover
+# pod is scheduled next to linkding automatically.
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: linkding-data
+spec:
+  sourcePVC: linkding-data-pvc
+  trigger:
+    schedule: "0 4 * * *"
+    # 04:00, clear of the k3s datastore backup (03:30 + up to 15m).
+  restic:
+    repository: r2-backup-credentials
+    copyMethod: Direct
+    pruneIntervalDays: 7
+    retain:
+      daily: 7
+      weekly: 4
+      monthly: 6
+    # Match linkding's www-data user so restic can read its files.
+    moverSecurityContext:
+      runAsUser: 33
+      runAsGroup: 33
+      fsGroup: 33
+    cacheCapacity: 1Gi
