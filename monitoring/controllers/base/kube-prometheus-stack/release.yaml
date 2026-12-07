@@ -31,12 +31,67 @@ spec:
   values:
     # k3s runs the scheduler, controller-manager and kube-proxy inside the
     # single k3s process, so there is nothing to scrape. Left enabled, their
+    # "...Down" alerts fire forever.
     kubeScheduler:
       enabled: false
     kubeControllerManager:
       enabled: false
     kubeProxy:
       enabled: false
+
+    alertmanager:
+      alertmanagerSpec:
+        secrets:
+          - alertmanager-telegram
+      config:
+        global:
+          resolve_timeout: 5m
+        inhibit_rules:
+          - source_matchers:
+              - 'severity = critical'
+            target_matchers:
+              - 'severity =~ warning|info'
+            equal:
+              - 'namespace'
+              - 'alertname'
+          - source_matchers:
+              - 'severity = warning'
+            target_matchers:
+              - 'severity = info'
+            equal:
+              - 'namespace'
+              - 'alertname'
+          - source_matchers:
+              - 'alertname = InfoInhibitor'
+            target_matchers:
+              - 'severity = info'
+            equal:
+              - 'namespace'
+          - target_matchers:
+              - 'alertname = InfoInhibitor'
+        route:
+          group_by: ['namespace']
+          group_wait: 30s
+          group_interval: 5m
+          repeat_interval: 12h
+          receiver: 'null'
+          routes:
+            - receiver: 'null'
+              matchers:
+                - alertname = "Watchdog"
+            # Only critical alerts go to Telegram; everything else is dropped.
+            - receiver: 'telegram'
+              matchers:
+                - severity = "critical"
+        receivers:
+          - name: 'null'
+          - name: 'telegram'
+            telegram_configs:
+              - bot_token_file: /etc/alertmanager/secrets/alertmanager-telegram/bot-token
+                chat_id: 1413738276
+                send_resolved: true
+        templates:
+          - '/etc/alertmanager/config/*.tmpl'
     grafana:
       admin:
         existingSecret: grafana-admin

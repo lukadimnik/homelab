@@ -5,3 +5,4 @@ resources:
   - grafana-admin-secret.yaml
   - health-vitals-datasource.yaml
   - health-vitals-db-podmonitor.yaml
+  - alertmanager-telegram-secret.yaml
