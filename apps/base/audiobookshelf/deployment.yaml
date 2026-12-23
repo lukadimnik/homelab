@@ -21,7 +21,7 @@ spec:
           envFrom:
             - configMapRef:
                 name: audiobookshelf-configmap 
-          image: ghcr.io/advplyr/audiobookshelf:3.0.0
+          image: ghcr.io/advplyr/audiobookshelf:3.0.1
           ports:
             - containerPort: 3005
               protocol: TCP
